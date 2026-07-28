@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic website of Konstantin Chopov, incoming MPhil student in European Politics and Society at the University of Oxford.">
+  <title>Konstantin Chopov | European Politics and Society</title>
+
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #646464;
+      --paper: #f5f2ec;
+      --white: #ffffff;
+      --line: rgba(23, 23, 23, 0.18);
+      --accent: #174a7e;
+      --accent-dark: #0b2847;
+      --soft: #dce6f0;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Calibri, Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245, 247, 250, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-wrap {
+      max-width: var(--max-width);
+      min-height: 82px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      text-decoration: none;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      text-transform: lowercase;
+      font-size: 0.98rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      align-items: end;
+      color: var(--white);
+      background:
+        linear-gradient(110deg, rgba(7, 25, 45, 0.94), rgba(20, 67, 108, 0.68)),
+        radial-gradient(circle at 82% 22%, #5f8fbd 0, transparent 32%),
+        linear-gradient(135deg, #081d33, #174a7e 55%, #8fb1cf);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 100px 28px 82px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 64px;
+      align-items: end;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-portrait {
+      width: 100%;
+      max-width: 410px;
+      justify-self: end;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 22px 55px rgba(3, 14, 27, 0.35);
+      background: var(--accent-dark);
+    }
+
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.055em;
+      text-transform: lowercase;
+    }
+
+    .hero-summary {
+      max-width: 760px;
+      margin: 30px 0 0;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      line-height: 1.45;
+    }
+
+    .hero-link {
+      display: inline-block;
+      margin-top: 34px;
+      padding: 12px 0 6px;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 2px solid var(--white);
+      font-weight: 700;
+    }
+
+    .section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 105px 28px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(200px, 0.8fr) minmax(0, 2fr);
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    .section-number {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(3rem, 7vw, 6.4rem);
+      line-height: 0.93;
+      letter-spacing: -0.045em;
+      text-transform: lowercase;
+    }
+
+    .lead {
+      max-width: 800px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 1.22rem;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.55fr);
+      gap: 70px;
+      align-items: center;
+    }
+
+    .portrait {
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.25), transparent),
+        var(--accent);
+      color: var(--white);
+      font-size: clamp(5rem, 12vw, 9rem);
+      font-weight: 700;
+      letter-spacing: -0.08em;
+    }
+
+    .welcome-copy p:first-child {
+      margin-top: 0;
+      font-size: 1.45rem;
+      line-height: 1.45;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px solid var(--accent);
+    }
+
+
+    .cv-section {
+      background: #e8edf3;
+    }
+
+    .cv-section .section-inner {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .cv-document {
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 50px rgba(7, 25, 45, 0.16);
+    }
+
+    .cv-document iframe {
+      display: block;
+      width: 100%;
+      height: min(84vh, 1180px);
+      min-height: 820px;
+      border: 0;
+      background: var(--white);
+    }
+
+    .cv-fallback {
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .cv-actions {
+      max-width: 980px;
+      margin: 28px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      transition: 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      min-height: 330px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-type {
+      margin: 0 0 36px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0 0 15px;
+      font-size: 1.55rem;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card a {
+      margin-top: auto;
+      padding-top: 28px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .publication-list {
+      max-width: 940px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .publication-list li {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+
+    .publication-list a {
+      color: var(--accent);
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+
+    .services {
+      background: var(--accent-dark);
+      color: var(--white);
+    }
+
+    .services .section-number,
+    .services .lead {
+      color: #dce6f0;
+    }
+
+    .service-list {
+      border-top: 1px solid rgba(255,255,255,0.32);
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 24px;
+      padding: 34px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.32);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .service-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+    }
+
+    .service-item p {
+      max-width: 760px;
+      margin: 0;
+      color: #dce6f0;
+    }
+
+    .services-copy {
+      max-width: 980px;
+    }
+
+    .services-intro,
+    .services-closing,
+    .services-contact {
+      max-width: 900px;
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .services-intro {
+      margin-bottom: 30px;
+    }
+
+    .services-closing {
+      margin-top: 36px;
+    }
+
+    .services-contact {
+      margin-top: 24px;
+    }
+
+    .services-contact a {
+      color: var(--white);
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .contact-statement {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 4.3rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-list li {
+      padding: 19px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-weight: 700;
+    }
+
+    .contact-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 30px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero-grid,
+      .section-heading,
+      .welcome-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero-portrait {
+        width: min(100%, 430px);
+        justify-self: start;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 260px;
+      }
+
+      .cv-document iframe {
+        height: 78vh;
+        min-height: 650px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 17px;
+      }
+
+      .nav-wrap,
+      .hero-inner,
+      .section-inner,
+      .footer-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero {
+        min-height: 700px;
+      }
+
+      .cv-section .section-inner {
+        padding-top: 40px;
+        padding-bottom: 40px;
+      }
+
+      .cv-document iframe {
+        height: 72vh;
+        min-height: 560px;
+      }
+
+      .hero-inner {
+        padding-top: 100px;
+        padding-bottom: 66px;
+      }
+
+      .section-inner {
+        padding-top: 78px;
+        padding-bottom: 78px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .service-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#welcome">Konstantin Chopov</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#welcome">welcome</a>
+        <a href="#cv">CV</a>
+        <a href="#publications">publications</a>
+        <a href="#services">services</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="welcome">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>welcome</h1>
+            <p class="hero-summary">
+              I am an incoming MPhil student in European Politics and Society at the University of Oxford
+              and a graduate of the London School of Economics and Political Science.
+            </p>
+            <a class="hero-link" href="about.html">Find out about me</a>
+          </div>
+
+          <figure class="hero-portrait">
+            <img src="kc.png" alt="Konstantin Chopov speaking at an event">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cv-section" id="cv" aria-label="Curriculum vitae">
+      <div class="section-inner">
+        <div class="cv-document">
+          <iframe
+            src="cv.pdf#view=FitH"
+            title="Konstantin Chopov curriculum vitae"
+            loading="lazy">
+          </iframe>
+          <p class="cv-fallback">
+            Your browser may not display PDF documents inside webpages.
+            <a href="cv.pdf" target="_blank" rel="noopener">Open the CV in a new tab</a>.
+          </p>
+        </div>
+
+        <div class="cv-actions">
+          <a class="button" href="cv.pdf" target="_blank" rel="noopener">Open CV</a>
+          <a class="button" href="cv.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="section-number">02 / selected work</div>
+          <div>
+            <h2>publications</h2>
+          </div>
+        </div>
+
+        <ul class="publication-list">
+          <li>
+            Chopov, K., Syed, Z. and Singh, D. (2026). “How do citizens across Southern Europe interpret the drivers of populism in the aftermath of the Eurozone Sovereign Debt Crisis?” <em>LSE Laidlaw Scholars Journal</em>.
+          </li>
+          <li>
+            Chopov, K. (2024). “2024 Austrian Elections: Remembering Jorg Haider.” <em>The New Federalist</em>. (link)
+          </li>
+          <li>
+            Chopov, K. (2024). “All Eyes on Moldova.” <em>The New Federalist</em>. (link)
+          </li>
+          <li>
+            Chopov, K. (2024). “Democracy Under Pressure: Slovak Presidential Election and Robert Fico's “mafia state”.” <em>The New Federalist</em>. (link)
+          </li>
+          <li>
+            Additional articles available upon request.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="section-number">03 / services</div>
+          <div>
+            <h2>services</h2>
+          </div>
+        </div>
+
+        <div class="services-copy">
+          <p class="services-intro">
+            I am always open to providing various forms of research support for your policy projects.
+            I am always ready to help in ways that include, but are not limited to:
+          </p>
+
+          <div class="service-list">
+            <article class="service-item">
+              <div class="service-icon" aria-hidden="true">•</div>
+              <div>
+                <p>
+                  Identify the drivers and inhibitors of policy change across contrasting political
+                  regime contexts, helping you understand what needs to be done to achieve your objectives.
+                </p>
+              </div>
+            </article>
+
+            <article class="service-item">
+              <div class="service-icon" aria-hidden="true">•</div>
+              <div>
+                <p>
+                  Use qualitative and quantitative research methods to gather citizens’ perspectives on
+                  a particular policy or pilot initiative and deliver the findings to you in the form of
+                  concise and actionable insights.
+                </p>
+              </div>
+            </article>
+
+            <article class="service-item">
+              <div class="service-icon" aria-hidden="true">•</div>
+              <div>
+                <p>
+                  Conduct an extensive and rigorous landscape review to explore what has already been done
+                  in the domain your project addresses and carry out a gap analysis to identify what still
+                  needs to be done.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <p class="services-closing">
+            What I offer is extensive expertise in collecting and analysing both qualitative and
+            quantitative data, strong leadership skills, a rigorous work ethic, and meticulous attention
+            to detail – all directed at ensuring your project succeeds.
+          </p>
+
+          <p class="services-contact">
+            If you are interested in working together, please email me at
+            <a href="mailto:kchopov4@gmail.com">kchopov4@gmail.com</a>, letting me know what your project is about.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="section-number">04 / contact information</div>
+          <div>
+            <h2>contact</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <p class="contact-statement">
+            For research, academic or policy-related enquiries, please get in touch.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:your.email@example.com">your.email@example.com</a>
+            </li>
+            <li>
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Add your LinkedIn URL</a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              Oxford, United Kingdom
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year">2026</span> Konstantin Chopov</span>
+      <a href="#welcome">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
